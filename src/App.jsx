@@ -1,22 +1,22 @@
-import Navbar from "./components/layout/Navbar";
-import HeroSection from "./components/sections/HeroSection";
-import FeaturesSection from "./components/sections/FeaturesSection";
-import DishesSection from "./components/sections/DishesSection";
-import TestimonialsSection from "./components/sections/TestimonialsSection";
-import CTASeciton from "./components/sections/CTASection";
-import Footer from "./components/layout/Footer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <HeroSection />
-      <FeaturesSection />
-      <DishesSection />
-      <TestimonialsSection />
-      <CTASeciton />
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

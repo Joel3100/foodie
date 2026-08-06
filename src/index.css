@@ -1,4 +1,32 @@
 @import "tailwindcss";
+
+/*
+  ============================================
+  THEME SWITCHING
+  ============================================
+  This template ships with 3 ready-made color themes in src/themes/:
+    - classic.css  (orange — casual dining / fast-food)   <- active by default
+    - fresh.css    (green  — vegan / healthy branding)
+    - bold.css     (red    — fast-food / high energy)
+
+  To switch themes: comment out the current @import below and
+  uncomment the one you want. Only ONE should be active at a time.
+  All "brand-*" color classes throughout the app (bg-brand-500, etc.)
+  will update automatically — no need to touch any component.
+*/
+/* @import "./themes/classic.css"; */
+@import "./themes/fresh.css";
+/* @import "./themes/bold.css"; */
+
 html {
   scroll-behavior: smooth;
+}
+
+/* Hides scrollbar for the mobile carousel while keeping it scrollable */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

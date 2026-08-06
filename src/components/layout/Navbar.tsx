@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { NavLink as RouterNavLink } from "react-router-dom";
+import { siteConfig, navLinks } from "../../config/sites";
+
+function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `hover:text-brand-500 cursor-pointer transition ${
+      isActive ? "text-brand-500 font-semibold" : ""
+    }`;
+
+  return (
+    <nav className="relative flex items-center justify-between px-6 py-4 bg-white shadow md:px-8">
+      <RouterNavLink to="/" className="text-2xl font-bold text-brand-500">
+        {siteConfig.brandName}
+      </RouterNavLink>
+
+      {/* Desktop links */}
+      <ul className="hidden gap-6 font-medium md:flex">
+        {navLinks.map((link) => (
+          <li key={link.path}>
+            <RouterNavLink to={link.path} end={link.path === "/"} className={linkClass}>
+              {link.label}
+            </RouterNavLink>
+          </li>
+        ))}
+      </ul>
+
+      <button className="hidden px-4 py-2 text-white transition rounded-lg md:block bg-brand-500 hover:bg-brand-600">
+        Order Now
+      </button>
+
+      {/* Hamburger */}
+      <button
+        className="flex flex-col items-center justify-center w-8 h-8 gap-1.5 md:hidden"
+        aria-label="Toggle menu"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+      >
+        <span
+          className={`h-0.5 w-6 bg-gray-800 transition-transform ${
+            isOpen ? "translate-y-2 rotate-45" : ""
+          }`}
+        />
+        <span
+          className={`h-0.5 w-6 bg-gray-800 transition-opacity ${
+            isOpen ? "opacity-0" : ""
+          }`}
+        />
+        <span
+          className={`h-0.5 w-6 bg-gray-800 transition-transform ${
+            isOpen ? "-translate-y-2 -rotate-45" : ""
+          }`}
+        />
+      </button>
+
+      {/* Mobile dropdown */}
+      {isOpen && (
+        <div className="absolute left-0 flex flex-col gap-4 px-6 py-6 bg-white shadow-lg top-full md:hidden">
+          {navLinks.map((link) => (
+            <RouterNavLink
+              key={link.path}
+              to={link.path}
+              end={link.path === "/"}
+              className={linkClass}
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </RouterNavLink>
+          ))}
+          <button className="w-full px-4 py-2 text-white transition rounded-lg bg-brand-500 hover:bg-brand-600">
+            Order Now
+          </button>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+export default Navbar;
