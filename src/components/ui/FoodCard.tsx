@@ -1,11 +1,22 @@
+import { useState } from "react";
 import type { MenuItem } from "../../types";
 import { siteConfig } from "../../config/sites";
+import { useCart } from "../../context/CartContext";
 
 interface FoodCardProps {
   item: MenuItem;
 }
 
 function FoodCard({ item }: FoodCardProps) {
+  const { addItem } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+
+  const handleAdd = () => {
+    addItem(item.id);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1200);
+  };
+
   return (
     <div className="bg-white rounded-xl shadow hover:shadow-lg hover:scale-105 transition duration-300 overflow-hidden">
       <img
@@ -28,8 +39,13 @@ function FoodCard({ item }: FoodCardProps) {
         <div className="flex justify-between items-center">
           <span className="text-yellow-500">⭐ {item.rating.toFixed(1)}</span>
 
-          <button className="bg-brand-500 text-white px-4 py-2 rounded-lg hover:bg-brand-600 transition">
-            Order
+          <button
+            onClick={handleAdd}
+            className={`px-4 py-2 rounded-lg text-white transition ${
+              justAdded ? "bg-green-500" : "bg-brand-500 hover:bg-brand-600"
+            }`}
+          >
+            {justAdded ? "Added ✓" : "Order"}
           </button>
         </div>
       </div>

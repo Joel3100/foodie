@@ -1,25 +1,28 @@
-import FoodCard from "../ui/FoodCard";
-import { menuItems } from "../../data/menu";
+import { Link } from "react-router-dom";
 
-function DishesSection() {
+function CTASection() {
   return (
-    <section id="dishes" className="py-20 px-6 md:px-12 bg-white">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Our Popular Dishes
-        </h2>
-        <p className="text-gray-600 max-w-xl mx-auto">
-          Explore our most loved dishes by customers.
-        </p>
-      </div>
+    <section
+      id="cta"
+      className="py-20 px-6 md:px-12 bg-brand-500 text-white text-center"
+    >
+      <h2 className="text-3xl md:text-4xl font-bold mb-6">
+        Ready To Order Your Favorite Meal?
+      </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {menuItems.map((item) => (
-          <FoodCard key={item.id} item={item} />
-        ))}
-      </div>
+      <p className="max-w-2xl mx-auto mb-8 text-brand-100">
+        Join thousands of happy customers enjoying fast delivery and delicious
+        meals every day.
+      </p>
+
+      <Link
+        to="/menu"
+        className="inline-block bg-white text-brand-500 font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300"
+      >
+        Order Now
+      </Link>
     </section>
   );
 }
 
-export default DishesSection;
+export default CTASection;

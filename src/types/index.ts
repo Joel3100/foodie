@@ -26,7 +26,29 @@ export interface Testimonial {
 
 export interface NavLink {
   label: string;
-  path: string;
+  path: string; // route path, e.g. "/menu" — used with React Router's Link
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface CartItem {
+  menuItemId: number;
+  quantity: number;
+}
+
+export type OrderStatus = "placed" | "in_progress";
+
+export interface Order {
+  id: string;
+  userId: string;
+  items: CartItem[];
+  total: number;
+  status: OrderStatus;
+  createdAt: string;
 }
 
 export interface SiteConfig {

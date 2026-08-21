@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { siteConfig } from "../../config/sites";
 
 function HeroSection() {
@@ -18,15 +19,18 @@ function HeroSection() {
         <p className="mb-8 text-gray-600">{siteConfig.description}</p>
 
         <div className="flex gap-4">
-          <button className="px-6 py-3 text-white transition bg-brand-500 rounded-lg hover:bg-brand-600">
+          <Link
+            to="/menu"
+            className="px-6 py-3 text-white transition bg-brand-500 rounded-lg hover:bg-brand-600"
+          >
             Order Now
-          </button>
-          <a
-            href="/menu"
+          </Link>
+          <Link
+            to="/menu"
             className="px-6 py-3 transition border border-gray-300 rounded-lg hover:bg-gray-100 hover:border-brand-500"
           >
             View Menu
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -34,7 +38,7 @@ function HeroSection() {
         <img
           src={siteConfig.images.hero}
           alt="Food"
-          className="w-full md:w-[450px] rounded-xl shadow-lg"
+          className="w-full md:w-112.5 rounded-xl shadow-lg"
         />
       </div>
     </section>
